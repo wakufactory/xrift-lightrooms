@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+
+# Build
+dist
+.xrift
+
+# Environment
+.env
+.env.local
+
+# Editor
+.vscode
+.idea
+
+# OS
+.DS_Store
+
+# Skills
+.agents

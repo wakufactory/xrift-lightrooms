@@ -1,0 +1,36 @@
+{
+  "world": {
+    "distDir": "./dist",
+    "title": "lightrooms",
+    "thumbnailPath": "thumbnail.jpg",
+    "description": "実行時に生成する部屋を、その場でライトベイクするテストワールド。インスタンスごとにランダムに生成され、部屋の前で家具や照明を変更することもできます。",
+    "buildCommand": "npm run build",
+    "ignore": [
+      "**/.DS_Store",
+      "**/Thumbs.db",
+      "**/*.js.map",
+      "**/.gitkeep",
+      "**/index.html",
+      "**/__federation_shared_@react-three/drei-*.js",
+      "**/__federation_shared_@react-three/fiber-*.js",
+      "**/__federation_shared_@react-three/rapier-*.js",
+      "**/__federation_shared_@xrift/world-components-*.js",
+      "**/__federation_shared_three-*.js",
+      "**/__federation_shared_three/addons/**",
+      "**/__federation_shared_react-*.js",
+      "**/__federation_shared_react-dom-*.js",
+      "**/__federation_shared_react-dom/client-*.js",
+      "**/__federation_shared_react/jsx-runtime-*.js",
+      "**/rapier.es-*.js",
+      "**/hls-*.js"
+    ],
+    "physics": {
+      "gravity": 9.81,
+      "allowInfiniteJump": false
+    },
+    "camera": {
+      "near": 0.03,
+      "far": 80
+    }
+  }
+}
