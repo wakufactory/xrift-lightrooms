@@ -1,7 +1,7 @@
 import type { Room } from '../../compile/rooms.ts'
 import { furniture } from './furniture.ts'
 import { lighting } from './lighting.ts'
-import { compactItems, plan, sizes, wings, type Design, type RoomPatch } from './plan.ts'
+import { compactItems, plan, roomsPerLevel, sizes, wings, type Design, type RoomPatch } from './plan.ts'
 
 // 初期の抽選を固定し、追加分は24室単位で別のシードを使う。
 const batch = wings * 6
@@ -17,8 +17,8 @@ export type RoomEditor = {
   change(number: number, patch: RoomPatch): EditResult
 }
 
-export function initialState(count = batch): RoomState {
-  return { count: Number.isInteger(count) ? Math.max(1, Math.min(count, maxRooms)) : batch, edits: {} }
+export function initialState(count = roomsPerLevel): RoomState {
+  return { count: Number.isInteger(count) ? Math.max(1, Math.min(count, maxRooms)) : roomsPerLevel, edits: {} }
 }
 
 export function roomDesigns(seed: number, state: RoomState) {

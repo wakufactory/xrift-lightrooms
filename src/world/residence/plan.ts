@@ -1,6 +1,8 @@
 import { furniture } from './furniture.ts'
 import { lighting } from './lighting.ts'
 
+// 初期の1階分だけを建て、抽選は従来どおり24室単位で行う。
+export const roomsPerLevel = 12
 export const wings = 4
 const fabrics = ['#387570', '#bf593d', '#345673', '#d09a42', '#727944', '#8a5055']
 const walls = ['#d6dfd8', '#ebd2b6', '#b8cccd', '#e7dfcd', '#e0b5a1', '#c0c7b0']

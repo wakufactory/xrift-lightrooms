@@ -3,7 +3,7 @@
     "distDir": "./dist",
     "title": "lightrooms",
     "thumbnailPath": "thumbnail.jpg",
-    "description": "実行時に生成する部屋を、その場でライトベイクするテストワールド。インスタンスごとにランダムに生成され、部屋の前で家具や照明を変更することもできます。",
+    "description": "実行時に生成する部屋を、その場でライトベイクするテストワールド。インスタンスごとにランダムに生成され、部屋の前で家具や照明を変更することもできます。詳細はgithubリポジトリを参照してください。",
     "buildCommand": "npm run build",
     "ignore": [
       "**/.DS_Store",

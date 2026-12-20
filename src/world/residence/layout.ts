@@ -3,7 +3,7 @@ import type { Floor, Room } from '../../compile/rooms.ts'
 import { furniture, furnish } from './furniture.ts'
 import { fixtures, lighting } from './lighting.ts'
 import { glow, hallHeight, interior, iron, ivory } from './interior.ts'
-import { plan, type Design } from './plan.ts'
+import { plan, roomsPerLevel, type Design } from './plan.ts'
 import { connectStairs, stairEntrance, storeyHeight } from './stairs.ts'
 
 const wingColors = ['#326465', '#955036', '#40547b', '#74613d']
@@ -37,7 +37,7 @@ function near(box: Box, bounds: Box) {
 }
 
 export function residence(seed: number): Floor {
-  return compileResidence(plan(seed)).floor
+  return compileResidence(plan(seed).slice(0, roomsPerLevel)).floor
 }
 
 // 部屋と廊下で別々の入力を比較し、再利用できる区画は同じ参照で返す。
@@ -79,11 +79,10 @@ export function compileResidence(designs: Design[], previous?: Residence): Resid
   if (!designs.length) throw new Error('At least one room is required')
   const floor: Floor = { rooms: [], portals: [], colliders: [], ramps: [] }
   const entries = new Map<string, Entry>()
-  const perLevel = 12
-  for (let start = 0; start < designs.length; start += perLevel) {
-    const level = start/perLevel
-    const above = start+perLevel < designs.length
-    const part = compileLevel(designs.slice(start,start+perLevel), previous, level, above, entries)
+  for (let start = 0; start < designs.length; start += roomsPerLevel) {
+    const level = start/roomsPerLevel
+    const above = start+roomsPerLevel < designs.length
+    const part = compileLevel(designs.slice(start,start+roomsPerLevel), previous, level, above, entries)
     raiseLevel(part, level*storeyHeight, previous)
     floor.rooms.push(...part.rooms)
     floor.portals.push(...part.portals)
@@ -237,7 +236,7 @@ function compileLevel(designs: Design[], previous: Residence | undefined,
       const index = (indexOf(wing)-level*2)*6+i
       const design = designs[index]
       if (design) {
-        makeRoom(wing, i%3, i < 3 ? -1 : 1, level*12+index+1, design)
+        makeRoom(wing, i%3, i < 3 ? -1 : 1, level*roomsPerLevel+index+1, design)
       } else {
         // 空き区画は開口なしの壁で塞ぐ。追加時に同じ位置を入口に置き換える。
         const x = origin+(i%3-0.5)*7.1
